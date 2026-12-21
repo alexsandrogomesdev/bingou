@@ -23,6 +23,7 @@ const NewModality = ({ setShowNewModality, setModalitiesTemp, setHasChanges }: P
 
   const [name, setName] = useState<string>("");
   const [ballLimit, setBallLimit] = useState<number>(0);
+  const [type, setType] = useState<number>(1);
   const [pattern, setPattern] = useState<number[]>([]);
 
   const selectIndex = (index: number) => {
@@ -45,6 +46,7 @@ const NewModality = ({ setShowNewModality, setModalitiesTemp, setHasChanges }: P
       on: true,
       name: name,
       ballLimit: ballLimit,
+      type: type,
       maps: [[1, ...pattern.sort((a, b) => a - b)]],
     };
 
@@ -72,8 +74,23 @@ const NewModality = ({ setShowNewModality, setModalitiesTemp, setHasChanges }: P
           </div>
 
           <div className={styles.div_input}>
-            <label>Até a bola</label>
-            <span>Ex: 10 para ganhar até a décima bola chamada. 0 para ignorar!</span>
+            <label>Tipo</label>
+            <select value={type} onChange={(e) => setType(Number(e.target.value))}>
+              <option value={1}>Padrão</option>
+              <option value={2}>Marcar todas</option>
+              <option value={3}>Marcar bolas</option>
+            </select>
+            {type === 1 && <span>Marque as bolas do padrão para ganhar.</span>}
+            {type === 2 && <span>Você deve marcar todas as bolas chamadas para ganhar.</span>}
+            {type === 3 && <span>Você deve marcar {ballLimit} bolas para ganhar.</span>}
+          </div>
+
+          <div className={styles.div_input}>
+            {type === 1 && <label>Até qual bola cantada?</label>}
+            {(type === 2 || type === 3) && <label>Quantas bolas?</label>}
+            {type === 1 && <span>Ex: 10, até a décima bola cantada. 0 para desativar.</span>}
+            {type === 2 && <span>Ex: 10, bate se marcar as 10 primeiras bolas chamadas.</span>}
+            {type === 3 && <span>Ex: 10, bate quando marcar 10 bolas.</span>}
             <input
               type="text"
               inputMode={"numeric"}
@@ -84,24 +101,28 @@ const NewModality = ({ setShowNewModality, setModalitiesTemp, setHasChanges }: P
             />
           </div>
 
-          <p>Padrão</p>
-          <div className={styles.div_pattern}>
-            {columns.map((column, index) => (
-              <ul key={`new_modality_column_${index}`} className={styles.ul_pattern}>
-                {column.map((number) => (
-                  <li
-                    key={`new_modality_column_${index}_${number}`}
-                    onClick={() => selectIndex(number)}
-                    className={`${pattern.includes(number) ? styles.selected_index : ""} ${
-                      number === 12 ? styles.joker : ""
-                    }`}
-                  >
-                    {number === 12 ? <Sparkles /> : ""}
-                  </li>
+          {type === 1 && (
+            <>
+              <p>Padrão</p>
+              <div className={styles.div_pattern}>
+                {columns.map((column, index) => (
+                  <ul key={`new_modality_column_${index}`} className={styles.ul_pattern}>
+                    {column.map((number) => (
+                      <li
+                        key={`new_modality_column_${index}_${number}`}
+                        onClick={() => selectIndex(number)}
+                        className={`${pattern.includes(number) ? styles.selected_index : ""} ${
+                          number === 12 ? styles.joker : ""
+                        }`}
+                      >
+                        {number === 12 ? <Sparkles /> : ""}
+                      </li>
+                    ))}
+                  </ul>
                 ))}
-              </ul>
-            ))}
-          </div>
+              </div>
+            </>
+          )}
           <div className={styles.div_buttons}>
             <button type={"button"} onClick={() => setShowNewModality(false)}>
               Cancelar

@@ -176,9 +176,11 @@ const Pack = () => {
 
       for (let a = 0; a < modalitiesLength; a++) {
         // modality per modality
+
         if (modalities[a].on === false) continue; // modality off
         const ballLimit = modalities[a].ballLimit ?? 0;
-        if (ballLimit > 0 && ballLimit < updatedBalls.size) continue;
+        if (ballLimit > 0 && ballLimit < updatedBalls.size && (modalities[a].type === 1 || modalities[a].type === 2))
+          continue;
 
         const cardsOnModality: WinningsObject = {
           modality: {
@@ -188,44 +190,102 @@ const Pack = () => {
           cards: [],
         };
 
-        const maps = modalities[a].maps;
-        const mapsLength = maps.length;
-        for (let b = 0; b < mapsLength; b++) {
-          // map per map
-          if (maps[b][0] === 0) continue; // map off
-          const map = maps[b];
-
-          for (let c = 0; c < cardsLength; c++) {
-            // if (!cards[c].numbers.data.includes(ball)) continue; // the card has not the ball
-            const card = cards[c];
-            const pattern: number[] = [];
-            const mapLength = map.length;
-            for (let d = 1; d < mapLength; d++) {
-              if (updatedBalls.has(card.numbers.data[map[d]])) {
-                pattern.push(card.numbers.data[map[d]]);
-              }
-            }
-
-            if (mapLength - 1 === pattern.length && pattern.includes(ball)) {
+        if (modalities[a].type === 3) {
+          // not pattern
+          for (let b = 0; b < cardsLength; b++) {
+            const card = cards[b];
+            // if (!card.numbers.data.includes(ball)) continue;
+            const ballsMarkedOnCard = card.numbers.data
+              .map((number) => updatedBalls.has(number))
+              .filter((item) => item).length;
+            if (ballsMarkedOnCard === ballLimit) {
               // wins
-              // -1 because the first index is the control 0 or 1
-              if (ballLimit === 0 || (ballLimit > 0 && ballLimit <= updatedBalls.size)) {
-                cardsOnModality.cards.push({
-                  id: card.id,
-                  pattern: pattern,
-                  numbers: card.numbers.data,
+              cardsOnModality.cards.push({
+                id: card.id,
+                pattern: [...card.numbers.data.filter((n) => updatedBalls.has(n))],
+                numbers: card.numbers.data,
+              });
+            } else if (ballsMarkedOnCard === ballLimit - 1) {
+              // this is a good card
+              const gds = card.numbers.data.filter((n) => !updatedBalls.has(n) && n !== 0); // any ball wins
+              gds.forEach((n) => {
+                goodBalls.push({
+                  ball: n,
+                  modality: modalities[a].name,
+                  card: card.id,
                 });
+              });
+            }
+          }
+        } else if (modalities[a].type === 2) {
+          // not pattern
+          for (let b = 0; b < cardsLength; b++) {
+            const card = cards[b];
+            // if (!card.numbers.data.includes(ball)) continue;
+            const ballsMarkedOnCard = card.numbers.data
+              .map((number) => updatedBalls.has(number))
+              .filter((item) => item).length;
+            if (ballsMarkedOnCard > 7) console.log(ballsMarkedOnCard);
+            if (updatedBalls.size === ballsMarkedOnCard && updatedBalls.size === ballLimit) {
+              // this card winning
+              cardsOnModality.cards.push({
+                id: card.id,
+                pattern: [...updatedBalls],
+                numbers: card.numbers.data,
+              });
+            } else if (updatedBalls.size === ballsMarkedOnCard && updatedBalls.size === ballLimit - 1) {
+              // this card is a good card
+              const gds = card.numbers.data.filter((n) => !updatedBalls.has(n) && n !== 0); // any ball wins
+              gds.forEach((n) => {
+                goodBalls.push({
+                  ball: n,
+                  modality: modalities[a].name,
+                  card: card.id,
+                });
+              });
+            }
+          }
+        } else if (modalities[a].type === 1) {
+          const maps = modalities[a].maps;
+          const mapsLength = maps.length;
+          for (let b = 0; b < mapsLength; b++) {
+            // map per map
+
+            if (maps[b][0] === 0) continue; // map off
+            const map = maps[b];
+
+            for (let c = 0; c < cardsLength; c++) {
+              // if (!cards[c].numbers.data.includes(ball)) continue; // the card has not the ball
+              const card = cards[c];
+              const pattern: number[] = [];
+              const mapLength = map.length;
+              for (let d = 1; d < mapLength; d++) {
+                if (updatedBalls.has(card.numbers.data[map[d]])) {
+                  pattern.push(card.numbers.data[map[d]]);
+                }
               }
-            } else if (mapLength - 1 - pattern.length === 1) {
-              // good, miss 1 ball to win
-              if (ballLimit === 0 || (ballLimit > 0 && ballLimit > updatedBalls.size)) {
-                for (let e = 1; e < mapLength; e++) {
-                  if (!updatedBalls.has(card.numbers.data[map[e]])) {
-                    goodBalls.push({
-                      ball: card.numbers.data[map[e]],
-                      modality: modalities[a].name,
-                      card: cards[c].id,
-                    });
+
+              if (mapLength - 1 === pattern.length && pattern.includes(ball)) {
+                // wins
+                // -1 because the first index is the control 0 or 1
+                if (ballLimit === 0 || (ballLimit > 0 && ballLimit <= updatedBalls.size)) {
+                  cardsOnModality.cards.push({
+                    id: card.id,
+                    pattern: pattern,
+                    numbers: card.numbers.data,
+                  });
+                }
+              } else if (mapLength - 1 - pattern.length === 1) {
+                // good, miss 1 ball to win
+                if (ballLimit === 0 || (ballLimit > 0 && ballLimit > updatedBalls.size)) {
+                  for (let e = 1; e < mapLength; e++) {
+                    if (!updatedBalls.has(card.numbers.data[map[e]])) {
+                      goodBalls.push({
+                        ball: card.numbers.data[map[e]],
+                        modality: modalities[a].name,
+                        card: cards[c].id,
+                      });
+                    }
                   }
                 }
               }

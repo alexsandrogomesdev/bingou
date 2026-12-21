@@ -66,6 +66,25 @@ const responseStatus: ResponseStatus = {
 
 // ROUTES
 
+// CHANGE DB
+fastify.get("/change-db", async () => {
+  // const packs = await query("SELECT id, modalities FROM packs");
+  // if (packs.rowCount && packs.rowCount > 0) {
+  //   const atualPacks = packs.rows;
+  //   const newPacks = atualPacks.map((pack) => ({
+  //     ...pack,
+  //     modalities: pack.modalities.map((modality: Modalities) => ({
+  //       ...modality,
+  //       type: 1,
+  //       ballLimit: modality.ballLimit ? modality.ballLimit : 0,
+  //     })),
+  //   }));
+  //   for (let pack of newPacks) {
+  //     await query("UPDATE packs SET modalities = $1 WHERE id = $2", [JSON.stringify(pack.modalities), pack.id]);
+  //   }
+  // }
+});
+
 // WEBHOOKS
 fastify.post("/webhook/pagarme", async (request: FastifyRequest, reply: FastifyReply) => {
   const payload = request.body as any;

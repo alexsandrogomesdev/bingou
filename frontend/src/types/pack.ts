@@ -14,6 +14,7 @@ export interface ModalitiesInterface {
   on: boolean;
   name: string;
   ballLimit: number;
+  type: number;
   maps: Array<number[]>;
 }
 export interface CardWinningObject {

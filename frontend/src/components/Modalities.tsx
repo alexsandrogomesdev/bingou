@@ -73,6 +73,11 @@ const Modalities = ({ setShowModalities, modalities, setModalities }: Props) => 
     return;
   };
 
+  const changeModalityType = (type: number, id: number) => {
+    setModalitiesTemp((prev) => prev.map((item) => (item.id === id ? { ...item, type: type } : item)));
+    setHasChanges(true);
+  };
+
   const removeModality = () => {
     setModalitiesTemp((prev) => {
       return prev.filter((m) => m.id !== modalityToRemove?.id);
@@ -179,9 +184,27 @@ const Modalities = ({ setShowModalities, modalities, setModalities }: Props) => 
                 </div>
 
                 <div className={openId === modality.id ? styles.modality_details_show : styles.modality_details_hide}>
+                  <div className={styles.modality_type}>
+                    <label>Tipo</label>
+                    <select
+                      value={modality.type}
+                      onChange={(e) => changeModalityType(Number(e.target.value), modality.id)}
+                    >
+                      <option value={1}>Padrão</option>
+                      <option value={2}>Marcar todas</option>
+                      <option value={3}>Marcar bolas</option>
+                    </select>
+                    {modality.type === 1 && <span>Marque as bolas do padrão para ganhar.</span>}
+                    {modality.type === 2 && <span>Você deve marcar todas as bolas chamadas para ganhar.</span>}
+                    {modality.type === 3 && <span>Você deve marcar {modality.ballLimit} bolas para ganhar.</span>}
+                  </div>
+
                   <div className={styles.ball_limit}>
-                    <label>Até qual bola cantada?</label>
-                    <span>Ex: 10, até a décima bola cantada. 0 para desativar.</span>
+                    {modality.type === 1 && <label>Até qual bola cantada?</label>}
+                    {(modality.type === 2 || modality.type === 3) && <label>Quantas bolas?</label>}
+                    {modality.type === 1 && <span>Ex: 10, até a décima bola cantada. 0 para desativar.</span>}
+                    {modality.type === 2 && <span>Ex: 10, bate se marcar as 10 primeiras bolas chamadas.</span>}
+                    {modality.type === 3 && <span>Ex: 10, bate quando marcar 10 bolas.</span>}
                     <div>
                       <input
                         type={"text"}
@@ -191,20 +214,23 @@ const Modalities = ({ setShowModalities, modalities, setModalities }: Props) => 
                       />
                     </div>
                   </div>
-                  <div className={styles.modality_patterns}>
-                    <button className={styles.new_pattern} onClick={() => handleShowNewPattern(modality.id)}>
-                      <Plus />
-                    </button>
-                    {modality.maps.map((item, index) => (
-                      <ModalityPattern
-                        key={`modality_example_${index}`}
-                        modality={modality.id}
-                        map={item}
-                        index={index}
-                        changeMap={changeMap}
-                      />
-                    ))}
-                  </div>
+
+                  {modality.type === 1 && (
+                    <div className={styles.modality_patterns}>
+                      <button className={styles.new_pattern} onClick={() => handleShowNewPattern(modality.id)}>
+                        <Plus />
+                      </button>
+                      {modality.maps.map((item, index) => (
+                        <ModalityPattern
+                          key={`modality_example_${index}`}
+                          modality={modality.id}
+                          map={item}
+                          index={index}
+                          changeMap={changeMap}
+                        />
+                      ))}
+                    </div>
+                  )}
                 </div>
               </li>
             ))}
