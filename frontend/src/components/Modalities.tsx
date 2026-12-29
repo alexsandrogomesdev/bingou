@@ -247,7 +247,7 @@ const Modalities = ({ setShowModalities, modalities, setModalities }: Props) => 
                     <>
                       <div className={styles.ball_limit}>
                         <label>Quantas bolas?</label>
-                        <span>Ex: 10, bate se marcar 10 bolas.</span>
+                        <span>Ex: 10, bate se marcar as 10 primeiras bolas chamadas.</span>
                         <div>
                           <input
                             type={"text"}
@@ -264,7 +264,7 @@ const Modalities = ({ setShowModalities, modalities, setModalities }: Props) => 
                     <>
                       <div className={styles.ball_limit}>
                         <label>Quantas bolas?</label>
-                        <span>Ex: 10, bate se marcar as 10 primeiras bolas chamadas.</span>
+                        <span>Ex: 10, bate se marcar 10 bolas.</span>
                         <div>
                           <input
                             type={"text"}
