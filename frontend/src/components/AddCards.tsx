@@ -56,10 +56,14 @@ const AddCards = ({ packId, setShowAddCards, setCardsAdded }: Props) => {
   };
   return (
     <section className={styles.section_add_cards}>
-      <div className={styles.div_add_cards}>
+      <div className={`${styles.div_add_cards} custom_background`}>
         <nav>
           <p>Adicionar novas cartelas</p>
-          <X onClick={() => setShowAddCards(false)} />
+          <X
+            onClick={() => setShowAddCards(false)}
+            className={"button_close"}
+            style={{ top: "-12px", right: "-12px" }}
+          />
         </nav>
         <form className={styles.form_add_cards} onSubmit={(e) => handleAddCards(e)}>
           <label htmlFor="qty">Quantidade cartelas</label>

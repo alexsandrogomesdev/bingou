@@ -23,6 +23,7 @@ const NewModality = ({ setShowNewModality, setModalitiesTemp, setHasChanges }: P
 
   const [name, setName] = useState<string>("");
   const [ballLimit, setBallLimit] = useState<number>(0);
+  const [ballQty, setBallQty] = useState<number>(0);
   const [type, setType] = useState<number>(1);
   const [pattern, setPattern] = useState<number[]>([]);
 
@@ -46,6 +47,7 @@ const NewModality = ({ setShowNewModality, setModalitiesTemp, setHasChanges }: P
       on: true,
       name: name,
       ballLimit: ballLimit,
+      ballQty: ballQty,
       type: type,
       maps: [[1, ...pattern.sort((a, b) => a - b)]],
     };
@@ -61,10 +63,14 @@ const NewModality = ({ setShowNewModality, setModalitiesTemp, setHasChanges }: P
 
   return (
     <section className={styles.section_new_modality}>
-      <div className={styles.div_new_modality}>
+      <div className={`${styles.div_new_modality} custom_background`}>
         <nav className={styles.div_modalities_header}>
           <p>Nova Modalidade</p>
-          <X onClick={() => setShowNewModality(false)} />
+          <X
+            onClick={() => setShowNewModality(false)}
+            className={"button_close"}
+            style={{ top: "-12px", right: "-12px" }}
+          />
         </nav>
         <form onSubmit={(e) => handleSaveNewModality(e)} className={styles.form}>
           <div className={styles.div_input}>
@@ -85,24 +91,21 @@ const NewModality = ({ setShowNewModality, setModalitiesTemp, setHasChanges }: P
             {type === 3 && <span>Você deve marcar {ballLimit} bolas para ganhar.</span>}
           </div>
 
-          <div className={styles.div_input}>
-            {type === 1 && <label>Até qual bola cantada?</label>}
-            {(type === 2 || type === 3) && <label>Quantas bolas?</label>}
-            {type === 1 && <span>Ex: 10, até a décima bola cantada. 0 para desativar.</span>}
-            {type === 2 && <span>Ex: 10, bate se marcar as 10 primeiras bolas chamadas.</span>}
-            {type === 3 && <span>Ex: 10, bate quando marcar 10 bolas.</span>}
-            <input
-              type="text"
-              inputMode={"numeric"}
-              value={ballLimit}
-              onChange={(e) => setBallLimit(Number(e.target.value))}
-              maxLength={2}
-              required
-            />
-          </div>
-
           {type === 1 && (
             <>
+              <div className={styles.div_input}>
+                <label>Até qual bola cantada?</label>
+                <span>Ex: 10, até a décima bola cantada. 0 para ignorar.</span>
+                <input
+                  type="text"
+                  inputMode={"numeric"}
+                  value={ballLimit}
+                  onChange={(e) => setBallLimit(Number(e.target.value))}
+                  maxLength={2}
+                  required
+                />
+              </div>
+
               <p>Padrão</p>
               <div className={styles.div_pattern}>
                 {columns.map((column, index) => (
@@ -123,6 +126,54 @@ const NewModality = ({ setShowNewModality, setModalitiesTemp, setHasChanges }: P
               </div>
             </>
           )}
+
+          {type === 2 && (
+            <>
+              <div className={styles.div_input}>
+                <label>Quantas bolas?</label>
+                <span>Ex: 10, bate se marcar as 10 primeiras bolas chamadas.</span>
+                <input
+                  type="text"
+                  inputMode={"numeric"}
+                  value={ballQty}
+                  onChange={(e) => setBallQty(Number(e.target.value))}
+                  maxLength={2}
+                  required
+                />
+              </div>
+            </>
+          )}
+
+          {type === 3 && (
+            <>
+              <div className={styles.div_input}>
+                <label>Quantas bolas?</label>
+                <span>Ex: 10, bate quando marcar 10 bolas.</span>
+                <input
+                  type="text"
+                  inputMode={"numeric"}
+                  value={ballQty}
+                  onChange={(e) => setBallQty(Number(e.target.value))}
+                  maxLength={2}
+                  required
+                />
+              </div>
+
+              <div className={styles.div_input}>
+                <label>Até qual bola cantada?</label>
+                <span>Ex: 20, até a vigésima bola cantada. 0 para ignorar.</span>
+                <input
+                  type="text"
+                  inputMode={"numeric"}
+                  value={ballLimit}
+                  onChange={(e) => setBallLimit(Number(e.target.value))}
+                  maxLength={2}
+                  required
+                />
+              </div>
+            </>
+          )}
+
           <div className={styles.div_buttons}>
             <button type={"button"} onClick={() => setShowNewModality(false)}>
               Cancelar

@@ -25,25 +25,37 @@
   justify-content: right;
   position: fixed;
   z-index: 2;
-  background-color: #fff;
+  /* background-color: #fff; */
   min-width: 100%;
   max-width: 100%;
 }
 .div_actions > button,
 .div_actions > a {
-  background: #191061;
-  background: linear-gradient(90deg, rgba(25, 16, 97, 1) 0%, rgba(0, 6, 52, 1) 100%);
-  border: none;
-  border-radius: 5px;
-  display: flex;
-  flex-flow: row;
+  display: inline-flex;
   align-items: center;
-  padding: 5px;
-  color: #fff;
-  gap: 5px;
-  touch-action: manipulation;
-  min-height: 44px;
-  max-height: 44px;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+
+  /* Texto */
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 400;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+
+  /* Fundo + borda dourada gradiente sem quebrar border-radius */
+  border: 2px solid transparent;
+  background: linear-gradient(180deg, #3c3a8a 0%, #24215a 100%) padding-box,
+    linear-gradient(180deg, #ffe680 0%, #f5b727 55%, #b87314 100%) border-box;
+
+  /* Efeito 3D e brilho interno */
+  /* box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 4px 0 #140d33, 0 6px 12px rgba(0, 0, 0, 0.45); */
+
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
 }
 .div_actions > button:nth-of-type(1),
 .div_actions > button:nth-of-type(2) {
@@ -56,6 +68,18 @@
   background-color: #d1d1d1;
   color: #a1a1a1;
 }
+.div_actions > button:last-of-type {
+  width: 36px;
+  padding: 0;
+  background: linear-gradient(180deg, #6d28a8 0%, #43176e 100%) padding-box,
+    linear-gradient(180deg, #ffe680 0%, #f5b727 55%, #b87314 100%) border-box;
+  color: #b87314;
+}
+.div_actions > button:last-of-type > svg {
+  min-width: 28px;
+  max-width: 28px;
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(2, auto);
@@ -88,8 +112,8 @@
   min-width: 48px;
   max-width: 48px;
   border-radius: 32px;
-  background: #191061;
-  background: linear-gradient(90deg, rgba(25, 16, 97, 1) 0%, rgba(0, 6, 52, 1) 100%);
+  background: rgb(50, 209, 10);
+  background: linear-gradient(90deg, rgb(50, 209, 10) 0%, rgb(7, 122, 3) 100%);
   display: flex;
   flex-flow: column;
   align-items: center;
@@ -148,7 +172,7 @@
 }
 .div_no_cards > p {
   font-size: 18px;
-  color: #282930;
+  color: #fff;
   font-weight: 500;
 }
 .div_no_cards > button {

@@ -14,7 +14,7 @@
 }
 .div_plans > h1 {
   font-size: 16px;
-  color: #282928;
+  color: #fff;
   font-weight: 500;
   margin-bottom: 10px;
 }
@@ -27,27 +27,26 @@
   display: flex;
   flex-flow: column;
   gap: 5px;
-  border: solid 1px #e7e7e7;
   padding: 16px;
   border-radius: 8px;
 }
 .ul_plans li h2 {
   font-size: 18px;
   font-weight: 500;
-  color: #282928;
+  color: #fff;
 }
 .ul_plans li p {
   font-size: 14px;
-  color: #474747;
+  color: #b8add6;
   font-weight: 300;
 }
 .ul_plans li span {
-  color: #282930;
+  color: #fff;
   font-size: 14px;
 }
 .ul_plans li a {
   font-weight: 500;
-  color: #ff5e0e;
+  color: #0eff1a;
 }
 
 .show {

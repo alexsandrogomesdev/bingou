@@ -13,7 +13,6 @@ body {
 }
 body,
 #root {
-  background-color: #ffffff;
   height: max-content;
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -59,7 +58,10 @@ svg {
 
 main {
   padding-bottom: env(safe-area-inset-bottom);
-  min-height: 100vh !important;
+  min-height: 100dvh !important;
+
+  width: 100%;
+  /* overflow-x: hidden; */
 }
 
 html {
@@ -68,4 +70,66 @@ html {
 body {
   overflow-x: hidden;
   min-height: max-content !important;
+
+  background-color: #1f1045;
+  background-image: url("data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3C!-- Confetes --%3E%3Crect x='24' y='30' width='10' height='5' rx='2' fill='%23ff4d79' opacity='.75' transform='rotate(35 24 30)'/%3E%3Crect x='175' y='52' width='11' height='5' rx='2' fill='%2300d4ff' opacity='.7' transform='rotate(-25 175 52)'/%3E%3Crect x='98' y='140' width='9' height='4' rx='2' fill='%23ffd54f' opacity='.8' transform='rotate(60 98 140)'/%3E%3Crect x='205' y='188' width='10' height='5' rx='2' fill='%23a64dff' opacity='.7' transform='rotate(-45 205 188)'/%3E%3Crect x='48' y='198' width='10' height='4' rx='2' fill='%232ce574' opacity='.65' transform='rotate(20 48 198)'/%3E%3C!-- Bolinhas de brilho --%3E%3Ccircle cx='140' cy='28' r='2.5' fill='%23ffe680' opacity='.7'/%3E%3Ccircle cx='65' cy='95' r='2' fill='%2366e0ff' opacity='.65'/%3E%3Ccircle cx='190' cy='125' r='2.5' fill='%23ff7eb3' opacity='.6'/%3E%3Ccircle cx='28' cy='150' r='1.8' fill='%23ffffff' opacity='.5'/%3E%3Ccircle cx='145' cy='210' r='2' fill='%23ffe680' opacity='.6'/%3E%3C!-- Estrela 4 pontas --%3E%3Cpath d='M110 70l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23ffe066' opacity='.85'/%3E%3Cpath d='M215 95l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z' fill='%2300e5ff' opacity='.6'/%3E%3Cpath d='M42 128l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z' fill='%23ff85a2' opacity='.65'/%3E%3C!-- Serpentinas curvas --%3E%3Cpath d='M15 80c8-10 18 10 26 0' stroke='%2300d4ff' stroke-width='2.5' stroke-linecap='round' opacity='.55'/%3E%3Cpath d='M145 168c10-8 16 12 26 4' stroke='%23ffd54f' stroke-width='2.5' stroke-linecap='round' opacity='.5'/%3E%3Cpath d='M78 18c6 8-4 14 4 22' stroke='%23ff5286' stroke-width='2.5' stroke-linecap='round' opacity='.5'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 85% 15%, rgba(186, 48, 255, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 10% 75%, rgba(56, 102, 255, 0.3) 0%, transparent 50%),
+    linear-gradient(180deg, #341878 0%, #241254 45%, #170a36 100%);
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 240px 240px, cover, cover, cover;
+  background-attachment: fixed;
+}
+
+.custom_background {
+  border: 3px solid transparent;
+  background: radial-gradient(ellipse at 50% 0%, rgba(168, 85, 247, 0.55) 0%, transparent 55%) padding-box,
+    radial-gradient(circle at 15% 45%, rgba(56, 102, 255, 0.35) 0%, transparent 50%) padding-box,
+    linear-gradient(180deg, #3c1b8a 0%, #241259 45%, #160a38 100%) padding-box,
+    linear-gradient(180deg, #fff099 0%, #f5b727 40%, #b87314 100%) border-box;
+
+  box-shadow: inset 0 2px 12px rgba(255, 255, 255, 0.15), inset 0 0 28px rgba(124, 58, 237, 0.35),
+    0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(245, 183, 39, 0.25);
+}
+.custom_background_2 {
+  position: relative;
+  border-radius: 16px;
+  padding: 14px 12px 12px;
+  border: 2px solid transparent;
+  background: radial-gradient(ellipse at 85% 0%, rgba(56, 189, 248, 0.35) 0%, transparent 55%) padding-box,
+    radial-gradient(ellipse at 20% 100%, rgba(192, 132, 252, 0.3) 0%, transparent 60%) padding-box,
+    linear-gradient(180deg, #5d36b0 0%, #432387 55%, #301766 100%) padding-box,
+    linear-gradient(180deg, #9be7ff 0%, #c084fc 45%, #7e22ce 100%) border-box;
+
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), inset 0 -4px 12px rgba(22, 8, 56, 0.35),
+    0 6px 16px rgba(10, 4, 28, 0.55), 0 0 14px rgba(124, 58, 237, 0.25);
+}
+.button_close {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px !important;
+  max-width: 38px !important;
+  min-height: 38px !important;
+  height: 38px !important;
+  max-height: 38px !important;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  user-select: none;
+
+  /* Cor do X */
+  color: #ffffff !important;
+
+  /* Centro rosa/vermelho + borda dourada metálica */
+  border: 3px solid transparent;
+  background: radial-gradient(circle at 35% 28%, #ff7a99 0%, #e62e5c 50%, #a8123b 100%) padding-box,
+    linear-gradient(180deg, #fff3a8 0%, #f5b727 50%, #b87314 100%) border-box;
+
+  /* Efeito 3D e sombra */
+  /* box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45), inset 0 -3px 5px rgba(102, 0, 26, 0.45), 0 3px 0 #6e3c05, */
+  /* 0 5px 12px rgba(0, 0, 0, 0.55); */
+
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
 }

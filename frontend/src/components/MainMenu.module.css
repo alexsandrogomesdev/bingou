@@ -27,6 +27,15 @@
   left: 0;
   position: relative;
   transition: left 1s ease;
+
+  background-color: #1f1045;
+  background-image: url("data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3C!-- Confetes --%3E%3Crect x='24' y='30' width='10' height='5' rx='2' fill='%23ff4d79' opacity='.75' transform='rotate(35 24 30)'/%3E%3Crect x='175' y='52' width='11' height='5' rx='2' fill='%2300d4ff' opacity='.7' transform='rotate(-25 175 52)'/%3E%3Crect x='98' y='140' width='9' height='4' rx='2' fill='%23ffd54f' opacity='.8' transform='rotate(60 98 140)'/%3E%3Crect x='205' y='188' width='10' height='5' rx='2' fill='%23a64dff' opacity='.7' transform='rotate(-45 205 188)'/%3E%3Crect x='48' y='198' width='10' height='4' rx='2' fill='%232ce574' opacity='.65' transform='rotate(20 48 198)'/%3E%3C!-- Bolinhas de brilho --%3E%3Ccircle cx='140' cy='28' r='2.5' fill='%23ffe680' opacity='.7'/%3E%3Ccircle cx='65' cy='95' r='2' fill='%2366e0ff' opacity='.65'/%3E%3Ccircle cx='190' cy='125' r='2.5' fill='%23ff7eb3' opacity='.6'/%3E%3Ccircle cx='28' cy='150' r='1.8' fill='%23ffffff' opacity='.5'/%3E%3Ccircle cx='145' cy='210' r='2' fill='%23ffe680' opacity='.6'/%3E%3C!-- Estrela 4 pontas --%3E%3Cpath d='M110 70l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23ffe066' opacity='.85'/%3E%3Cpath d='M215 95l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z' fill='%2300e5ff' opacity='.6'/%3E%3Cpath d='M42 128l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z' fill='%23ff85a2' opacity='.65'/%3E%3C!-- Serpentinas curvas --%3E%3Cpath d='M15 80c8-10 18 10 26 0' stroke='%2300d4ff' stroke-width='2.5' stroke-linecap='round' opacity='.55'/%3E%3Cpath d='M145 168c10-8 16 12 26 4' stroke='%23ffd54f' stroke-width='2.5' stroke-linecap='round' opacity='.5'/%3E%3Cpath d='M78 18c6 8-4 14 4 22' stroke='%23ff5286' stroke-width='2.5' stroke-linecap='round' opacity='.5'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 85% 15%, rgba(186, 48, 255, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 10% 75%, rgba(56, 102, 255, 0.3) 0%, transparent 50%),
+    linear-gradient(180deg, #341878 0%, #241254 45%, #170a36 100%);
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 240px 240px, cover, cover, cover;
+  background-attachment: fixed;
 }
 .menu_header {
   display: flex;
@@ -35,7 +44,6 @@
   max-height: 63px;
   gap: 10px;
   justify-content: center;
-  background-color: #000634;
 }
 .logo {
   min-width: 32px;
@@ -63,6 +71,12 @@
 }
 .menu_ul > li:hover {
   background-color: #0006344b;
+  color: #fff;
+}
+.menu_ul > li span {
+  color: #fff;
+}
+.menu_ul > li svg {
   color: #fff;
 }
 .menu_ul > li > a {

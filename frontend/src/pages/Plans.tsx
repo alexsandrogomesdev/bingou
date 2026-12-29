@@ -98,23 +98,23 @@ const Plans = () => {
       <div className={`${styles.div_plans} ${showPixOrder ? styles.hide : styles.show}`}>
         <h1>Planos de assinatura</h1>
         <ul className={styles.ul_plans}>
-          <li>
+          <li className={"custom_background_2"}>
             <h2>Inicial</h2>
             <p>Limite de 500 cartelas por maço.</p>
             <p>Com anúncios</p>
             <span>Grátis</span>
           </li>
-          <li>
+          <li className={"custom_background_2"}>
             <h2>Básico</h2>
             <p>Limite de 2.000 cartelas por maço.</p>
             <p>Sem anúncios.</p>
             <span>R$ 19,90/mês no Pix</span>
             <a onClick={() => handleGetPlan(1)}>{userId ? "Comprar" : ""}</a>
           </li>
-          <li>
+          <li className={"custom_background_2"}>
             <h2>Completo</h2>
             <p>Limite de 10.000 cartelas por maço.</p>
-            <span>Sem anúncios</span>
+            <p>Sem anúncios</p>
             <span>R$ 29,90/mês no Pix</span>
             <a onClick={() => handleGetPlan(2)}>{userId ? "Comprar" : ""}</a>
           </li>

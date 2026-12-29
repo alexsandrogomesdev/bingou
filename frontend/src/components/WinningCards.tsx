@@ -11,6 +11,7 @@ import Card from "./Card";
 
 // INTERFACES AND TYPES
 import type { Winnings, Cards } from "../types/pack";
+import { useGeneralContext } from "../contexts/GeneralContext";
 
 interface Props {
   balls: Set<number>;
@@ -20,6 +21,8 @@ interface Props {
 }
 
 const WinningCards = ({ balls, winnings, setShowWinnings, cards }: Props) => {
+  const { showAds } = useGeneralContext();
+
   const cardsIndex = useCallback(() => {
     const index: number[] = [];
     for (let a = 0; a < cards.length; a++) {
@@ -30,29 +33,20 @@ const WinningCards = ({ balls, winnings, setShowWinnings, cards }: Props) => {
 
   return (
     <section className={styles.section_winning_cards}>
-      <div className={styles.div_winnings_cards}>
+      <div
+        className={`${styles.div_winnings_cards} ${showAds && styles.div_winnings_cards_with_ads} custom_background`}
+      >
         <nav>
-          <h3 className={`${winnings.length > 0 && styles.animated_title}`}>
-            BINGO
-          </h3>
-          <X onClick={() => setShowWinnings(false)} />
+          <h3 className={`${winnings.length > 0 && styles.animated_title}`}>BINGO</h3>
+          <X onClick={() => setShowWinnings(false)} className={"button_close"} />
         </nav>
-        <p>
-          {winnings.length > 0
-            ? "Cartelas premiadas."
-            : "Não há cartelas premiadas."}
-        </p>
+        <p>{winnings.length > 0 ? "Cartelas premiadas." : "Não há cartelas premiadas."}</p>
         <div className={styles.div_winnings}>
           {winnings.length > 0 &&
             winnings
               .toReversed()
               .map((item, index) => (
-                <WinningsPerBall
-                  key={`winningsPerBall_${index}`}
-                  item={item}
-                  balls={balls}
-                  cardsIndex={cardsIndex()}
-                />
+                <WinningsPerBall key={`winningsPerBall_${index}`} item={item} balls={balls} cardsIndex={cardsIndex()} />
               ))}
         </div>
       </div>
@@ -67,7 +61,7 @@ interface Props2 {
 }
 const WinningsPerBall = ({ item, balls, cardsIndex }: Props2) => {
   return (
-    <div key={item.ball} className={styles.winnings_per_ball}>
+    <div key={item.ball} className={`${styles.winnings_per_ball} custom_background_2`}>
       <p>
         Bola: <strong>{item.ball}</strong>
       </p>
@@ -83,6 +77,7 @@ const WinningsPerBall = ({ item, balls, cardsIndex }: Props2) => {
                 balls={balls}
                 cardNumbers={card.numbers}
                 pattern={card.pattern}
+                winBall={item.ball}
               />
             ))}
           </div>

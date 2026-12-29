@@ -14,6 +14,7 @@ export interface ModalitiesInterface {
   on: boolean;
   name: string;
   ballLimit: number;
+  ballQty: number;
   type: number;
   maps: Array<number[]>;
 }

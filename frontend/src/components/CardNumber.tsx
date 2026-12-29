@@ -13,12 +13,15 @@ interface Props {
   isMarked: boolean;
   onPattern: boolean;
   isGoodBall?: boolean;
+  winBall?: boolean;
 }
-const CardNumber = ({ number, isMarked, onPattern, isGoodBall }: Props) => {
+const CardNumber = ({ number, isMarked, onPattern, isGoodBall, winBall }: Props) => {
   return (
     <li>
       <span
-        className={`${isMarked ? styles.number_selected : ""} ${number === 0 ? styles.joker : ""} ${onPattern ? styles.number_selected_2 : ""} ${isGoodBall ? styles.good_ball : ""}`}
+        className={`${isMarked ? styles.number_selected : ""} ${number === 0 ? styles.joker : ""} ${
+          onPattern ? styles.number_selected_2 : ""
+        } ${isGoodBall ? styles.good_ball : ""} ${winBall ? styles.win_ball : ""}`}
       >
         {number === 0 ? <Sparkles /> : number}
       </span>

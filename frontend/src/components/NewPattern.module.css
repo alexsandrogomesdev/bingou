@@ -13,11 +13,13 @@
 .div_new_pattern {
   display: flex;
   flex-flow: column;
-  background-color: #fff;
   border-radius: 12px;
   padding: 16px;
   overflow: hidden;
   margin: auto;
+}
+.div_new_pattern > p {
+  color: #fff;
 }
 .div_pattern {
   display: flex;
@@ -43,14 +45,14 @@
   background-color: #f1f1f1;
 }
 .selected_index {
-  background-color: #000634 !important;
+  background-color: red !important;
 }
 .joker {
   background-color: transparent !important;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #000634;
+  color: #fff;
 }
 .div_buttons {
   display: flex;
@@ -74,5 +76,5 @@
   font-weight: 400;
 }
 .div_buttons > button:nth-of-type(2) {
-  color: #000634;
+  color: #fff;
 }

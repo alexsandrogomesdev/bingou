@@ -19,9 +19,10 @@ interface CardsProps {
   pattern?: number[];
   goodBalls?: number[];
   handleRemoveCard?: (id: number) => void;
+  winBall?: number;
 }
 
-const Card = ({ index, id, balls, cardNumbers, pattern, goodBalls, handleRemoveCard }: CardsProps) => {
+const Card = ({ index, id, balls, cardNumbers, pattern, goodBalls, handleRemoveCard, winBall }: CardsProps) => {
   const [showEditCard, setShowEditCard] = useState<boolean>(false);
   const [showChangeNumbers, setShowChangeNumbers] = useState<boolean>(false);
 
@@ -35,6 +36,7 @@ const Card = ({ index, id, balls, cardNumbers, pattern, goodBalls, handleRemoveC
   }, [cardNumbersKey]);
 
   const handleEditCard = useCallback(() => {
+    if (balls.size > 0) return;
     setShowEditCard((prevShowEditCard) => {
       return prevShowEditCard ? false : true;
     });
@@ -90,6 +92,7 @@ const Card = ({ index, id, balls, cardNumbers, pattern, goodBalls, handleRemoveC
                     isMarked={balls.has(number)}
                     onPattern={pattern && pattern.includes(number) ? true : false}
                     isGoodBall={goodBalls && goodBalls.includes(number) ? true : false}
+                    winBall={winBall && winBall === number ? true : false}
                   />
                 );
               })}

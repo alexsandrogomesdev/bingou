@@ -125,7 +125,7 @@ const Packs = () => {
               ) : (
                 <ul className={`${styles.packs} ${showAds ? styles.padding_bottom : ""}`}>
                   {packs.map((pack) => (
-                    <li key={pack.id} className={styles.pack} onClick={() => goTo(pack.id)}>
+                    <li key={pack.id} className={`${styles.pack} custom_background_2`} onClick={() => goTo(pack.id)}>
                       <div>
                         <b>{pack.name}</b>
                         <span>{fts.dateFromUnix(pack.created_at)}</span>

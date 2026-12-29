@@ -12,7 +12,7 @@
 }
 .div_profile h2 {
   font-size: 18px;
-  color: #282930;
+  color: #fff;
   margin: 16px auto;
 }
 .div_profile > ul {
@@ -26,11 +26,11 @@
 }
 .div_profile > ul p {
   font-size: 14px;
-  color: #717171;
+  color: #b8add6;
 }
 .div_profile > ul span {
   font-size: 14px;
-  color: #282930;
+  color: #fff;
 }
 
 @media (min-width: 768px) {

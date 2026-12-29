@@ -53,7 +53,7 @@ const NewPattern = ({ modality, setShowNewPattern, modalitiesTemp, setModalities
 
   return (
     <section className={styles.section_new_pattern}>
-      <div className={styles.div_new_pattern}>
+      <div className={`${styles.div_new_pattern} custom_background`}>
         <p>Novo padrão</p>
         <div className={styles.div_pattern}>
           {columns.map((column, index) => (

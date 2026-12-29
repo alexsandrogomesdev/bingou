@@ -68,21 +68,26 @@ const responseStatus: ResponseStatus = {
 
 // CHANGE DB
 fastify.get("/change-db", async () => {
-  // const packs = await query("SELECT id, modalities FROM packs");
-  // if (packs.rowCount && packs.rowCount > 0) {
-  //   const atualPacks = packs.rows;
-  //   const newPacks = atualPacks.map((pack) => ({
-  //     ...pack,
-  //     modalities: pack.modalities.map((modality: Modalities) => ({
-  //       ...modality,
-  //       type: 1,
-  //       ballLimit: modality.ballLimit ? modality.ballLimit : 0,
-  //     })),
-  //   }));
-  //   for (let pack of newPacks) {
-  //     await query("UPDATE packs SET modalities = $1 WHERE id = $2", [JSON.stringify(pack.modalities), pack.id]);
-  //   }
-  // }
+  return { success: false };
+  /*
+  const packs = await query("SELECT id, modalities FROM packs");
+  if (packs.rowCount && packs.rowCount > 0) {
+    const atualPacks = packs.rows;
+    const newPacks = atualPacks.map((pack) => ({
+      ...pack,
+      modalities: pack.modalities.map((modality: Modalities) => ({
+        ...modality,
+        ballQty: modality.type === 3 ? modality.ballLimit : modality.ballQty,
+      })),
+    }));
+
+    // return newPacks;
+
+    for (let pack of newPacks) {
+      await query("UPDATE packs SET modalities = $1 WHERE id = $2", [JSON.stringify(pack.modalities), pack.id]);
+    }
+  }
+    */
 });
 
 // WEBHOOKS

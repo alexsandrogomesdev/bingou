@@ -29,12 +29,16 @@ const BallTable = ({ balls, handleSelectBall, setShowBallTable, goods }: Props) 
 
   return (
     <section className={styles.section_balls_table}>
-      <div className={`${styles.div_balls_table} ${showAds && styles.div_balls_table_with_ads}`}>
+      <div className={`${styles.div_balls_table} ${showAds && styles.div_balls_table_with_ads} custom_background`}>
         <nav>
           <h3>Bolas chamadas ({balls.size})</h3>
-          <X onClick={() => setShowBallTable(false)} />
+          <X
+            onClick={() => setShowBallTable(false)}
+            className={"button_close"}
+            style={{ top: "-4px", right: "-4px" }}
+          />
         </nav>
-        <div className={styles.table_body}>
+        <div className={`${styles.table_body} custom_background_2`}>
           {table_numbers.map((column, index) => (
             <ul key={index} className={styles.table_column}>
               {column.map((ball) => (

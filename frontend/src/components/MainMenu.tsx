@@ -27,13 +27,13 @@ const MainMenu = () => {
 
   return (
     <section className={`${styles.menu_section} ${menuOpen ? styles.menu_open : styles.menu_closed}`}>
-      <div className={styles.menu_div}>
+      <div className={`${styles.menu_div}`}>
         <div className={styles.menu_header}>
           <img src="/logo192.png" width={32} height={32} className={styles.logo} />
           <h2>Bingou</h2>
         </div>
 
-        <ul className={styles.menu_ul}>
+        <ul className={`${styles.menu_ul}`}>
           <li className={userId ? styles.hide : ""}>
             <NavLink
               to="/"

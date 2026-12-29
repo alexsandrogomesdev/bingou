@@ -13,7 +13,6 @@
 .div_modalities {
   display: flex;
   flex-flow: column;
-  background-color: #fff;
   border-radius: 12px;
   padding: 16px;
 
@@ -41,11 +40,11 @@
 .div_modalities_header > h3 {
   font-size: 16px;
   font-weight: 500;
-  color: #282930;
+  color: #fff;
   margin: 10px;
 }
 .div_modalities_header > svg {
-  color: #282930;
+  color: #fff;
   cursor: pointer;
 }
 
@@ -64,8 +63,6 @@
   align-items: center;
   flex-flow: column;
   padding: 10px;
-  border: solid 1px #e7e7e7;
-  background-color: #f7f7f7;
   border-radius: 12px;
 }
 .modality_on {
@@ -85,10 +82,11 @@
 }
 .ball_limit label {
   font-size: 14px;
+  color: #fff;
 }
 .ball_limit span {
   font-size: 12px;
-  color: #949b94;
+  color: #b8add6;
 }
 .ball_limit div {
   display: flex;
@@ -150,10 +148,11 @@
 }
 .modality_type label {
   font-size: 14px;
+  color: #fff;
 }
 .modality_type span {
   font-size: 12px;
-  color: #949b94;
+  color: #b8add6;
 }
 .modality_type div {
   display: flex;
@@ -189,6 +188,7 @@
 }
 .li_modality > div:nth-of-type(1) > p {
   margin-right: auto;
+  color: #fff;
 }
 .modality_details_show {
   display: flex;
@@ -224,7 +224,7 @@
   max-height: 24px;
 }
 .remove_modality {
-  color: #282930;
+  color: #fff;
   min-width: 20px;
   max-width: 20px;
   min-height: 20px;
@@ -232,7 +232,7 @@
   margin: 0 7px;
 }
 .open_close_modality {
-  color: #393939;
+  color: #fff;
 }
 
 .new_modality {
@@ -245,7 +245,7 @@
   border-radius: 24px;
   border: none;
   color: #fff;
-  background-color: #000634;
+  background-color: #23af58;
 }
 
 @media (min-width: 768px) {

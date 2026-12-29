@@ -67,10 +67,10 @@ const NewPack = ({ sectionNewPack, setSectionNewPack }: Props) => {
 
   return (
     <section className={`${styles.section_new_pack} ${sectionNewPack ? styles.new_pack_show : styles.new_pack_hide}`}>
-      <div className={styles.div_new_pack}>
+      <div className={`${styles.div_new_pack} custom_background`}>
         <nav>
           <h3>Novo Pack</h3>
-          <X onClick={() => setSectionNewPack(false)} />
+          <X onClick={() => setSectionNewPack(false)} className={"button_close"} />
         </nav>
         <form className={styles.form_create_pack} onSubmit={(e) => handleCreatePack(e)}>
           <label>

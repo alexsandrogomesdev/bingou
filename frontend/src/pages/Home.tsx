@@ -29,7 +29,7 @@ const Home = () => {
         <div className={styles.div_1}>
           <a
             className={styles.whatsapp_button}
-            href="https://wa.me/5511995452626"
+            href="https://wa.me/5511939113492"
             target="_blank"
             rel="noopener noreferrer"
           >

@@ -26,6 +26,7 @@ interface Modality {
   on: boolean;
   name: string;
   ballLimit?: number;
+  ballQty?: number;
   maps: Array<number[]>;
 }
 const Modalities = ({ setShowModalities, modalities, setModalities }: Props) => {
@@ -66,9 +67,17 @@ const Modalities = ({ setShowModalities, modalities, setModalities }: Props) => 
     return;
   };
 
-  const changeBallLimit = (ball: number, id: number) => {
-    if (ball > 75) return;
-    setModalitiesTemp((prev) => prev.map((item) => (item.id === id ? { ...item, ballLimit: ball } : item)));
+  const changeBallLimit = (ball: string, id: number) => {
+    const n: number = Number(ball.replace(/^\d+$/, ball));
+    if (n > 75 || !/^\d+$/.test(String(n))) return;
+    setModalitiesTemp((prev) => prev.map((item) => (item.id === id ? { ...item, ballLimit: n } : item)));
+    setHasChanges(true);
+    return;
+  };
+  const changeBallQty = (ball: string, id: number) => {
+    const n: number = Number(ball.replace(/^\d+$/, ball));
+    if (n > 75 || !/^\d+$/.test(String(n))) return;
+    setModalitiesTemp((prev) => prev.map((item) => (item.id === id ? { ...item, ballQty: n } : item)));
     setHasChanges(true);
     return;
   };
@@ -147,17 +156,20 @@ const Modalities = ({ setShowModalities, modalities, setModalities }: Props) => 
       )}
 
       <section className={styles.section_modalities}>
-        <div className={`${styles.div_modalities} ${showAds && styles.div_modalities_with_ads}`}>
+        <div className={`${styles.div_modalities} ${showAds && styles.div_modalities_with_ads} custom_background`}>
           <div className={styles.div_modalities_header}>
             <h3>Modalidades</h3>
             <button className={styles.new_modality} onClick={() => setShowNewModality(true)}>
               <Plus />
             </button>
-            <X onClick={() => close()} />
+            <X onClick={() => close()} className={"button_close"} style={{ top: "-12px", right: "-12px" }} />
           </div>
           <ul className={styles.ul_modalities}>
             {modalitiesTemp.map((modality) => (
-              <li key={modality.id} className={`${styles.li_modality} ${modality.on ? styles.modality_on : ""}`}>
+              <li
+                key={modality.id}
+                className={`${styles.li_modality} ${modality.on ? styles.modality_on : ""} custom_background_2`}
+              >
                 <div>
                   <p>
                     {modality.name} {modality.ballLimit > 0 ? `(até ${modality.ballLimit} bolas)` : ""}
@@ -199,37 +211,83 @@ const Modalities = ({ setShowModalities, modalities, setModalities }: Props) => 
                     {modality.type === 3 && <span>Você deve marcar {modality.ballLimit} bolas para ganhar.</span>}
                   </div>
 
-                  <div className={styles.ball_limit}>
-                    {modality.type === 1 && <label>Até qual bola cantada?</label>}
-                    {(modality.type === 2 || modality.type === 3) && <label>Quantas bolas?</label>}
-                    {modality.type === 1 && <span>Ex: 10, até a décima bola cantada. 0 para desativar.</span>}
-                    {modality.type === 2 && <span>Ex: 10, bate se marcar as 10 primeiras bolas chamadas.</span>}
-                    {modality.type === 3 && <span>Ex: 10, bate quando marcar 10 bolas.</span>}
-                    <div>
-                      <input
-                        type={"text"}
-                        inputMode={"numeric"}
-                        value={modality.ballLimit}
-                        onChange={(e) => changeBallLimit(Number(e.target.value), modality.id)}
-                      />
-                    </div>
-                  </div>
-
                   {modality.type === 1 && (
-                    <div className={styles.modality_patterns}>
-                      <button className={styles.new_pattern} onClick={() => handleShowNewPattern(modality.id)}>
-                        <Plus />
-                      </button>
-                      {modality.maps.map((item, index) => (
-                        <ModalityPattern
-                          key={`modality_example_${index}`}
-                          modality={modality.id}
-                          map={item}
-                          index={index}
-                          changeMap={changeMap}
-                        />
-                      ))}
-                    </div>
+                    <>
+                      <div className={styles.ball_limit}>
+                        <label>Até qual bola cantada?</label>
+                        <span>Ex: 10, até a décima bola cantada. 0 para ignorar.</span>
+                        <div>
+                          <input
+                            type={"text"}
+                            inputMode={"numeric"}
+                            value={modality.ballLimit}
+                            onChange={(e) => changeBallLimit(e.target.value, modality.id)}
+                          />
+                        </div>
+                      </div>
+
+                      <div className={styles.modality_patterns}>
+                        <button className={styles.new_pattern} onClick={() => handleShowNewPattern(modality.id)}>
+                          <Plus />
+                        </button>
+                        {modality.maps.map((item, index) => (
+                          <ModalityPattern
+                            key={`modality_example_${index}`}
+                            modality={modality.id}
+                            map={item}
+                            index={index}
+                            changeMap={changeMap}
+                          />
+                        ))}
+                      </div>
+                    </>
+                  )}
+
+                  {modality.type === 2 && (
+                    <>
+                      <div className={styles.ball_limit}>
+                        <label>Quantas bolas?</label>
+                        <span>Ex: 10, bate se marcar as 10 primeiras bolas chamadas.</span>
+                        <div>
+                          <input
+                            type={"text"}
+                            inputMode={"numeric"}
+                            value={modality.ballQty}
+                            onChange={(e) => changeBallQty(e.target.value, modality.id)}
+                          />
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  {modality.type === 3 && (
+                    <>
+                      <div className={styles.ball_limit}>
+                        <label>Quantas bolas?</label>
+                        <span>Ex: 10, bate se marcar as 10 primeiras bolas chamadas.</span>
+                        <div>
+                          <input
+                            type={"text"}
+                            inputMode={"numeric"}
+                            value={modality.ballQty}
+                            onChange={(e) => changeBallQty(e.target.value, modality.id)}
+                          />
+                        </div>
+                      </div>
+
+                      <div className={styles.ball_limit}>
+                        <label>Até qual bola cantada?</label>
+                        <span>Ex: 20, até a vigésima bola cantada. 0 para ignorar.</span>
+                        <div>
+                          <input
+                            type={"text"}
+                            inputMode={"numeric"}
+                            value={modality.ballLimit}
+                            onChange={(e) => changeBallLimit(e.target.value, modality.id)}
+                          />
+                        </div>
+                      </div>
+                    </>
                   )}
                 </div>
               </li>
